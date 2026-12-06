@@ -13,6 +13,8 @@ export const CreateUserBody = z.object({
 export const CreateProductBody = z.object({
   title: z.string().trim().min(1, "title is required").max(200),
   description: z.string().trim().max(5000).default(""),
+  /** Price in the smallest currency unit (e.g. cents), to avoid floating-point rounding. */
+  priceCents: z.number().int().nonnegative(),
   initialQuantity: z.number().int().nonnegative().default(0),
 });
 
@@ -31,6 +33,7 @@ export interface ProductWithStock {
   id: number;
   title: string;
   description: string;
+  priceCents: number;
   quantity: number;
   createdAt: string;
   updatedAt: string;
@@ -41,5 +44,7 @@ export interface Order {
   userId: number;
   productId: number;
   quantity: number;
+  unitPriceCents: number;
+  totalCents: number;
   createdAt: string;
 }

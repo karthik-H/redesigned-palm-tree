@@ -5,7 +5,8 @@ import type { Order } from "../schemas.js";
 
 export function ordersRouter(db: DB): Router {
   const router = Router();
-  const cols = "id, user_id AS userId, product_id AS productId, quantity, created_at AS createdAt";
+  const cols =
+    "id, user_id AS userId, product_id AS productId, quantity, unit_price_cents AS unitPriceCents, quantity * unit_price_cents AS totalCents, created_at AS createdAt";
   const all = db.prepare(`SELECT ${cols} FROM orders ORDER BY id`);
   const forUser = db.prepare(`SELECT ${cols} FROM orders WHERE user_id = ? ORDER BY id`);
 
